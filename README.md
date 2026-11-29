@@ -50,7 +50,7 @@ A house-style folder (`--house <folder>`, kept outside the skill) can add your l
 drawing-number format and run your own publish step on release. This drawing is the example plate above, drawn in
 the house style of Step's Power Services, the Amsterdam workshop where this skill is built and used:
 
-![House-style example: Step's Power Services title block](examples/house-style-sps.png)
+![House-style example: Step's Power Services title block](examples/house-style-sps.jpg)
 
 | Weldment: assembly page | Weldment: one plate | Printed part |
 |---|---|---|
