@@ -1,0 +1,38 @@
+# Densities for mass = volume x density. Every entry names its source; verified = read on the maker's own page.
+# density in g/cm3.
+
+[PLA]
+density = 1.24
+source = "Prusament PLA technical datasheet v1.1 (Prusa Polymers, last update 2022-02-16), density by ISO 1183"
+url = "https://prusament.com/wp-content/uploads/2022/10/PLA_Prusament_TDS_2021_10_EN.pdf"
+checked = "2026-11-29"
+verified = true
+note = "One maker's PLA; other brands differ by a few percent. Printed parts weigh less (infill)."
+
+[PETG]
+density = 1.27
+source = "Prusament PETG technical datasheet v1.1 (Prusa Polymers, last update 2022-02-16), density by ISO 1183"
+url = "https://prusament.com/wp-content/uploads/2022/10/PETG_Prusament_TDS_2021_10_EN.pdf"
+checked = "2026-11-29"
+verified = true
+note = "One maker's PETG; other brands differ by a few percent."
+
+[S235]
+density = 7.85
+source = "thyssenkrupp Material Data Sheet S235JR (1.0038), 11/2016: density 7.85 kg/dm3 at 20 °C"
+url = "https://ucpcdn.thyssenkrupp.com/_legacy/UCPthyssenkruppBAMXFrance/assets.files/product_pdf/carbon_flat_steel_/plates_and_slabs_carbon_steel/s235jr_1_0038_11_2016_engl.pdf"
+checked = "2026-11-29"
+verified = true
+kind = "steel"
+grade = "S235JR"
+thickness_tolerance = "EN 10051 A"     # see thickness.toml; an assumption about the stock, used by the tab fit
+note = "Weerg's S235JR datasheet v2.1 (2024-02-12) gives 7.8; the mill's 7.85 is used."
+
+[S355]
+density = 7.85
+source = "assumed equal to S235JR (thyssenkrupp S235JR sheet, 11/2016); no S355 sheet read"
+checked = "2026-11-29"
+verified = false
+kind = "steel"
+grade = "S355"
+thickness_tolerance = "EN 10051 B"

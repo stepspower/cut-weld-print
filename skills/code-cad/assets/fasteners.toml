@@ -1,0 +1,67 @@
+# Metric fastener dimensions for clearance checks (mm). Read 2026-11-29; every table names its pages. Where two
+# sources gave the same table they agreed on every value they both print (verified = true); `one_source` names the
+# columns only one of the two printed (no disagreement was found, but they are confirmed once). For clearance the largest value is used:
+# s max, e min of grade A (the corner circle), k max, washer d2 max, knurled socket head dk max.
+
+sizes = ["M3", "M4", "M5", "M6", "M8", "M10", "M12", "M16", "M20", "M24"]
+d = [3, 4, 5, 6, 8, 10, 12, 16, 20, 24]
+
+[washer]                                  # ISO 7089 plain washer, normal series, grade A
+standard = "ISO 7089"
+d1_min = [3.2, 4.3, 5.3, 6.4, 8.4, 10.5, 13, 17, 21, 25]
+d2_max = [7, 9, 10, 12, 16, 20, 24, 30, 37, 44]
+h_max = [0.55, 0.9, 1.1, 1.8, 1.8, 2.2, 2.7, 3.3, 3.3, 4.3]
+source = "fasteners.eu/standards/ISO/7089 and engineeringhardware.com/guide/standard/iso-7089-flat-washers (agree), read 2026-11-29; edition not stated; dimensions assumed the same for 200 and 300 HV"
+verified = true
+one_source = ["h_max"]
+
+[hex_head]                                # ISO 4017 / ISO 4014 hexagon head
+standard = "ISO 4017"
+s_max = [5.5, 7, 8, 10, 13, 16, 18, 24, 30, 36]
+e_min = [6.01, 7.66, 8.79, 11.05, 14.38, 17.77, 20.03, 26.75, 33.53, 39.98]
+k_max = [2.2, 3.0, 3.74, 4.24, 5.54, 6.69, 7.79, 10.29, 12.85, 15.35]     # grade B (the larger)
+source = "fasteners.eu/standards/ISO/4017 and engineeringhardware.com/guide/standard/iso-4017-hex-bolts (agree), read 2026-11-29. Old DIN 931/933 M10 and M12 heads are larger (s 17 / 19)"
+verified = true
+one_source = ["k_max"]
+
+[nut]                                     # ISO 4032 hexagon nut, style 1
+standard = "ISO 4032"
+s_max = [5.5, 7, 8, 10, 13, 16, 18, 24, 30, 36]
+e_min = [6.01, 7.66, 8.79, 11.05, 14.38, 17.77, 20.03, 26.75, 32.95, 39.55]
+m_max = [2.4, 3.2, 4.7, 5.2, 6.8, 8.4, 10.8, 14.8, 18.0, 21.5]
+source = "fasteners.eu/standards/ISO/4032 and engineeringhardware.com/guide/standard/iso-4032-hex-nuts (agree), read 2026-11-29"
+verified = true
+
+[socket_head]                             # ISO 4762 hexagon socket head cap screw
+standard = "ISO 4762"
+dk_max = [5.68, 7.22, 8.72, 10.22, 13.27, 16.27, 18.27, 24.33, 30.33, 36.39]   # knurled head (the larger)
+k_max = [3, 4, 5, 6, 8, 10, 12, 16, 20, 24]
+key = [2.5, 3, 4, 5, 6, 8, 10, 14, 17, 19]
+source = "fasteners.eu/us/standards/ISO/4762 and baouch.fr socket head cap screw chart (ISO 4762:2004) (agree), read 2026-11-29"
+verified = true
+one_source = ["dk_max"]
+
+[clearance_hole]                          # ISO 273
+fine = [3.2, 4.3, 5.3, 6.4, 8.4, 10.5, 13, 17, 21, 25]
+medium = [3.4, 4.5, 5.5, 6.6, 9, 11, 13.5, 17.5, 22, 26]
+coarse = [3.6, 4.8, 5.8, 7, 10, 12, 14.5, 18.5, 24, 28]
+source = "ekinsun.com/custom-fasteners/clearance-hole-chart (maker) and calcexp.com clearance hole calculator (agree on every cell); partly legible in the ISO 273:1979 preview; read 2026-11-29"
+verified = true
+
+[socket_tool]                             # one maker's hand socket per size, for spanner access
+outer_d = [8.8, 11.0, 12.0, 15.5, 19.2, 22.5, 25.5, 33.0, 40.5, 50.8]          # nut end (inferred, see source)
+depth = [6.0, 7.0, 8.0, 13.5, 12.5, 15.0, 17.0, 18.5, 20.5, 28.0]               # operating depth
+length = [25, 25, 25, 38, 38, 39.5, 39.5, 41.5, 43, 59.5]
+tool = ["GEDORE 20 5,5", "GEDORE 20 7", "GEDORE 20 8", "GEDORE 19 10", "GEDORE 19 13", "GEDORE 19 16", "GEDORE 19 18", "GEDORE 19 24", "GEDORE 19 30", "GEDORE 32 36"]
+source = "shop.gedore.com product pages, read 2026-11-29; which end each diameter belongs to is inferred; other brands and impact sockets are larger"
+verified = false
+
+[anchor]                                  # bonded (chemical) anchor rods: the largest hole allowed in the fixture
+standard = "ETA (European Technical Assessment) of the anchor; EOTA TR 029"
+# d_f max for pre-setting (the plate is drilled/cut, then fixed over the set rod). 0 = not given for that size.
+df_pre = [0, 0, 0, 0, 9, 12, 14, 18, 22, 26]
+# d_f max for through-setting (drilled through the plate): the smaller of Hilti and fischer, which differ at M8 and M20
+df_through = [0, 0, 0, 0, 11, 14, 16, 20, 24, 30]
+source = "df_pre: Hilti ETA-23/0277 (HAS-U / HIT-V with HIT-HY 200 V3, HIT-RE 500 V4) Annex B2 Table B3, fischer ETA-17/0979 (FIS A / RG M with FIS EM Plus) Annex B4 Table B4.1 and EOTA TR 029 Table 4.1 agree on every size; read from the PDFs on dibt.de and eota.eu as text, 2026-11-29. df_through: the same two ETAs; they differ at M8 (11 / 12) and M20 (24 / 26), the smaller is kept. TR 029: a larger hole only for tension with a suitable washer, or for shear when the gap is filled with mortar. The anchor actually used has its own ETA: check it"
+verified = true
+one_source = ["df_through"]

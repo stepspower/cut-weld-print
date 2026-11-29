@@ -1,0 +1,66 @@
+# Generic laser-cutting profile for steel plate: deliberately conservative rules of thumb, none verified, so they
+# only warn. For a real shop copy this file, fill in the values from the shop's own pages with source and date,
+# and set verified = true (see 247tailorsteel.toml for a worked example).
+# Thickness-dependent rules have rows {t_min, t_max, value[, per_t]}: t_min < t <= t_max; per_t = value x t.
+name = "Generic laser cutting, steel (conservative, unverified)"
+process = "laser"
+
+[dxf]
+cut = {layer = "CUT", color = 7}
+engrave = {layer = "ENGRAVE", color = 2}
+mark = {layer = "MARK", color = 30}
+start = {layer = "START", color = 3, diameter = 0.4}
+start_points = false
+cut_entities = ["LINE", "ARC", "CIRCLE"]
+file_name = {material = '_[A-Za-z][A-Za-z0-9]*_t\d', source = "convention: the file says what to order (material, thickness, quantity)", verified = false}
+
+[rules.min_hole]
+source = "rule of thumb: hole diameter at least the plate thickness"
+verified = false
+rows = [{t_min = 0, t_max = 1, value = 1.0}, {t_min = 1, t_max = 30, value = 1.0, per_t = true}]
+
+[rules.min_slot]
+source = "rule of thumb: slot width at least the plate thickness"
+verified = false
+rows = [{t_min = 0, t_max = 1, value = 1.0}, {t_min = 1, t_max = 30, value = 1.0, per_t = true}]
+
+[rules.min_dam]
+source = "rule of thumb: material between two cuts at least the plate thickness"
+verified = false
+rows = [{t_min = 0, t_max = 1, value = 1.0}, {t_min = 1, t_max = 30, value = 1.0, per_t = true}]
+
+[rules.corner_radius]
+source = "assumption: inside corners come out rounded about 0.1 x t"
+verified = false
+rows = [{t_min = 0, t_max = 3, value = 0.3}, {t_min = 3, t_max = 30, value = 0.1, per_t = true}]
+
+[rules.corner_hole]
+source = "assumption: relief hole in an inside corner about 0.2 x t, at least 1 mm"
+verified = false
+rows = [{t_min = 0, t_max = 5, value = 1.0}, {t_min = 5, t_max = 30, value = 0.2, per_t = true}]
+
+[rules.part_min]
+source = "assumption"
+verified = false
+rows = [{t_min = 0, t_max = 30, value = [20.0, 20.0]}]
+
+[rules.part_max]
+source = "assumption: a 3000 x 1500 sheet less a margin"
+verified = false
+rows = [{t_min = 0, t_max = 30, value = [2950.0, 1450.0]}]
+
+[rules.cut_tolerance]
+source = "assumption: ±0.3 up to 10 mm plate, ±0.5 above (ISO 9013 is the usual reference)"
+verified = false
+sizes = [1e9]
+rows = [{t_min = 0, t_max = 10, values = [0.3]}, {t_min = 10, t_max = 30, values = [0.5]}]
+
+[rules.engrave_gap]
+source = "assumption"
+verified = false
+rows = [{t_min = 0, t_max = 30, value = 1.5}]
+
+[rules.start_point_min_r]
+source = "house choice: room for the lead-in"
+verified = false
+rows = [{t_min = 0, t_max = 10, value = 3.0}, {t_min = 10, t_max = 30, value = 5.0}]

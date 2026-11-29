@@ -1,0 +1,143 @@
+# 247TailorSteel (NL), laser cutting of steel plate, as a worked example of a fabricator profile.
+# Source page: https://247tailorsteel.com/en/submission-guidelines/guidelines-for-laser-cutting
+# (changelog last entry 2026-04-28). Read 2026-11-01 and 2026-11-29; the cut-tolerance table was re-read on the
+# live page on 2026-11-29. Values that the page shows only in an image, or whose table could not be read
+# unambiguously, are marked verified = false and only warn.
+# Rows: t_min < t <= t_max; per_t = value x t.
+name = "247TailorSteel, laser cutting, steel"
+process = "laser"
+url = "https://247tailorsteel.com/en/submission-guidelines/guidelines-for-laser-cutting"
+thicknesses = [0.8, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25]   # steel 0.8-25 mm; check the material list for a grade
+
+[dxf]
+cut = {layer = "CUT", color = 7}
+engrave = {layer = "ENGRAVE", color = 2}     # yellow = engraving (page, read 2026-11-04)
+mark = {layer = "MARK", color = 30}          # orange = marking
+start = {layer = "START", color = 3, diameter = 0.4}   # green 0.4 mm circle centred ON the contour, else Sophia error E18
+start_points = true
+cut_entities = ["LINE", "ARC", "CIRCLE"]
+file_name = {material = '_[A-Za-z][A-Za-z0-9]*_t\d', source = "convention, not a 247 rule: the file says what to order", verified = false}
+
+[rules.min_hole]
+source = "247 guidelines page, minimum hole diameter for steel (nitrogen column where two are given)"
+verified = true
+rows = [
+  {t_min = 0,   t_max = 2.9, value = 1.0, per_t = true, verified = false, source = "not read for this thickness: rule of thumb hole >= t"},
+  {t_min = 2.9, t_max = 3,   value = 1.5, source = "247 guidelines page, t3 hole/dam 1.5 (read 2026-11-01)"},
+  {t_min = 3,   t_max = 6,   value = 1.0, per_t = true, verified = false, source = "not read for this thickness: rule of thumb hole >= t"},
+  {t_min = 6,   t_max = 8,   value = 5.5, source = "247 guidelines page, t8 Ø5.5 nitrogen / Ø5 oxygen (read 2026-11-01)"},
+  {t_min = 8,   t_max = 15,  value = 6.0, verified = false, source = "247 guidelines page, 10-15 mm Ø6; the table's columns were ambiguous above 10 mm (read 2026-11-01)"},
+  {t_min = 15,  t_max = 20,  value = 11.0, verified = false, source = "247 guidelines page, 20 mm Ø11 (ambiguous table, read 2026-11-01)"},
+  {t_min = 20,  t_max = 25,  value = 15.0, verified = false, source = "247 guidelines page, 25 mm Ø15 (ambiguous table, read 2026-11-01)"},
+]
+
+[rules.min_dam]
+source = "247 guidelines page: the figure marks hole and dam with one rule ('Hole/Dam'); equal to min_hole is an inference except at t3"
+verified = false
+rows = [
+  {t_min = 0,   t_max = 2.9, value = 1.0, per_t = true},
+  {t_min = 2.9, t_max = 3,   value = 1.5, verified = true, source = "247 guidelines page, t3 hole/dam 1.5 (read 2026-11-01)"},
+  {t_min = 3,   t_max = 6,   value = 1.0, per_t = true},
+  {t_min = 6,   t_max = 8,   value = 5.5},
+  {t_min = 8,   t_max = 15,  value = 6.0},
+  {t_min = 15,  t_max = 20,  value = 11.0},
+  {t_min = 20,  t_max = 25,  value = 15.0},
+]
+
+[rules.min_slot]
+source = "247 guidelines page, minimum slot width, steel: up to 2 mm 1.5; 2.5-15 mm 0.7 x t; 20 and 25 mm at least t (read 2026-11-01 and 2026-11-29)"
+verified = true
+rows = [
+  {t_min = 0,  t_max = 2,  value = 1.5},
+  {t_min = 2,  t_max = 15, value = 0.7, per_t = true},
+  {t_min = 15, t_max = 25, value = 1.0, per_t = true},
+]
+
+[rules.corner_radius]
+source = "247 guidelines page: inside corners < 3 mm plate rounded R0.3, otherwise R 0.1 x t (read 2026-11-01 and 2026-11-29)"
+verified = true
+rows = [{t_min = 0, t_max = 3, value = 0.3}, {t_min = 3, t_max = 25, value = 0.1, per_t = true}]
+
+[rules.corner_hole]
+source = "247 guidelines page, 'holes into corners' diameters: 0.5-3 mm Ø1.0, 4-6 Ø1.5, 8-12 Ø2.0, 15-25 Ø4.0 (read 2026-11-29; 8-25 also 2026-11-01)"
+verified = true
+rows = [
+  {t_min = 0,  t_max = 3,  value = 1.0},
+  {t_min = 3,  t_max = 6,  value = 1.5},
+  {t_min = 6,  t_max = 12, value = 2.0},
+  {t_min = 12, t_max = 25, value = 4.0},
+]
+
+[rules.part_min]
+source = "247 guidelines page, minimum part size (read 2026-11-01)"
+verified = true
+rows = [
+  {t_min = 0,  t_max = 2.9, value = [15.0, 15.0], verified = false, source = "not read below 3 mm; the t3 value is used"},
+  {t_min = 2.9, t_max = 3, value = [15.0, 15.0]},
+  {t_min = 3,  t_max = 5,  value = [18.0, 18.0], verified = false, source = "not read for 4-5 mm; the 6-15 mm value is used"},
+  {t_min = 5,  t_max = 15, value = [18.0, 18.0]},
+  {t_min = 15, t_max = 20, value = [20.0, 20.0]},
+  {t_min = 20, t_max = 25, value = [25.0, 25.0]},
+]
+
+[rules.part_max]
+source = "247 guidelines page, maximum part size by thickness (read 2026-11-01)"
+verified = true
+rows = [
+  {t_min = 0,  t_max = 10, value = [2980.0, 1480.0]},
+  {t_min = 10, t_max = 12, value = [2976.0, 1476.0]},
+  {t_min = 12, t_max = 15, value = [2970.0, 1470.0]},
+  {t_min = 15, t_max = 20, value = [2960.0, 1460.0]},
+  {t_min = 20, t_max = 25, value = [2950.0, 1450.0]},
+]
+
+[rules.narrow_strip]
+source = "247 guidelines page: narrow strips warp; minimum width 15 mm for lengths 100-750, 40 for 750-1500, 60 above (read 2026-11-01)"
+verified = true
+rows = [{t_min = 0, t_max = 25, value = true}]
+table = [[100.0, 750.0, 15.0], [750.0, 1500.0, 40.0], [1500.0, 1e9, 60.0]]
+
+[rules.cut_tolerance]
+source = "247 guidelines page and FAQ 'Wat zijn de toleranties voor lasersnijden', limit deviations ± by thickness (rows) and nominal size (columns), ISO 9013 based (re-read live 2026-11-29)"
+verified = true
+sizes = [3, 10, 35, 125, 315, 1000, 2000, 1e9]          # column upper bounds (size < bound)
+rows = [
+  {t_min = 0.5, t_max = 1,  values = [0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.4, 0.65]},
+  {t_min = 1,   t_max = 3,  values = [0.2, 0.2, 0.2, 0.25, 0.25, 0.35, 0.4, 0.65]},
+  {t_min = 3,   t_max = 6,  values = [0.2, 0.2, 0.25, 0.25, 0.3, 0.4, 0.45, 0.7]},
+  {t_min = 6,   t_max = 10, values = [-1, 0.25, 0.3, 0.3, 0.35, 0.45, 0.55, 0.75]},
+  {t_min = 10,  t_max = 15, values = [-1, 0.3, 0.35, 0.35, 0.45, 0.55, 0.65, 0.85]},
+  {t_min = 15,  t_max = 20, values = [-1, 0.4, 0.4, 0.4, 0.55, 0.75, 0.85, 1.2]},
+  {t_min = 20,  t_max = 25, values = [-1, 0.45, 0.45, 0.5, 0.7, 0.9, 1.1, 1.6]},
+]
+
+[rules.engrave_gap]
+source = "247 guidelines page: engraved lines at least 1.5 mm apart and not touching cut lines (read 2026-11-04); applied here as the distance to a cut"
+verified = false
+rows = [{t_min = 0, t_max = 25, value = 1.5}]
+
+[rules.start_point_min_r]
+source = "house choice: room for the lead-in; 247 says only 'not in narrow slots'"
+verified = false
+rows = [{t_min = 0, t_max = 10, value = 3.0}, {t_min = 10, t_max = 25, value = 5.0}]
+
+[rules.tolerance_note]
+source = "wording by the skill, pointing at 247's tolerance table (guidelines page)"
+verified = false
+rows = [{t_min = 0, t_max = 25, value = "per the 247TailorSteel table, ISO 9013 based"}]
+
+# Grades in stock by thickness: 247's article-name list overzicht-artikelnamen-csv-xml.xls (file dated 2025-08-29)
+# on https://247tailorsteel.com/en/submission-guidelines/downloads, read 2026-11-03. Ranges are inclusive and cover
+# the thicknesses 247 cuts in that range.
+[stock]
+source = "247 article-name list (downloads page, file dated 2025-08-29), read 2026-11-03"
+verified = true
+S235 = [
+  {grade = "S235JR pickled & oiled (HRS 14 HR P&O)", t_from = 3, t_to = 20},
+  {grade = "S235JR black / mill scale", t_list = [2, 20, 25]},
+]
+S355 = [
+  {grade = "S355MC black (HRS 46F40)", t_from = 2, t_to = 25},
+  {grade = "S355MC pickled & oiled", t_from = 3, t_to = 20},
+  {grade = "S355J2+N hot-rolled plate", t_list = [12, 15, 20]},
+]

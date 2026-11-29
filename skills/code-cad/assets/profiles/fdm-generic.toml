@@ -1,0 +1,32 @@
+# Generic FDM printer profile: deliberately conservative. Unverified rules only warn; copy this file, set the
+# values for your printer from its maker's page and mark them verified to make them fail instead.
+name = "Generic FDM printer (conservative)"
+process = "fdm"
+
+[rules.bed]
+value = [180.0, 180.0, 180.0]
+unit = "mm"
+source = "assumption: a small desktop bed; not a particular printer"
+date = "2026-11-29"
+verified = false
+
+[rules.min_wall]
+value = 0.8
+unit = "mm"
+source = "assumption: two perimeters of a 0.4 mm nozzle"
+date = "2026-11-29"
+verified = false
+
+[rules.overhang_max]
+value = 45.0
+unit = "deg from vertical"
+source = "assumption: the common rule of thumb for printing without supports"
+date = "2026-11-29"
+verified = false
+
+[rules.tolerance]
+value = 0.2
+unit = "mm"
+source = "assumption: general tolerance stated on drawings of printed parts"
+date = "2026-11-29"
+verified = false

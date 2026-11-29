@@ -1,0 +1,14 @@
+{
+  "name": "stepspower-cut-weld-print",
+  "description": "CAD for laser cutting, welding and 3D printing: DXF, STL/3MF, STEP and engineering drawings from a brief.",
+  "owner": {
+    "name": "stepspower"
+  },
+  "plugins": [
+    {
+      "name": "cut-weld-print",
+      "source": "./",
+      "description": "CAD for laser cutting, welding and 3D printing: laser DXF checked against 247TailorSteel or your shop, tab-and-slot weldments, STL/3MF, STEP and a dimensioned engineering drawing."
+    }
+  ]
+}

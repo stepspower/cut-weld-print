@@ -1,0 +1,58 @@
+# Tab-and-slot fit for laser-cut plate: the constants the fit uses besides the fabricator profile (cut tolerance,
+# corner radius, corner holes, minimum slot) and the plate thickness tolerance (thickness.toml).
+# Every value names its source; verified = read on that page.
+
+[clearance]
+value = 0.2
+unit = "mm, total across a slot after every tolerance is used up"
+source = "Kepser (kepser.nl/en/knowledge-centre/tabs): slot width = t + 0.2, slot length = tab + 0.2; Fictiv (2025-11-20): 0.1-0.2 per side; SendCutSend (2025-07-23): thick plate .010-.020in per side. Read 2026-11-29."
+verified = true
+
+[tab_margin]
+value = 1.5
+unit = "x tab plate thickness, from the ends of the joint edge to the first tab"
+source = "house rule: tabs at least 1.5 t from plate edges"
+verified = false
+
+[tab_width]
+min = 30.0
+max = 60.0
+unit = "mm"
+source = "house rule: tabs 30-60 wide (narrower on short edges)"
+verified = false
+
+[tab_spacing]
+value = 250.0
+unit = "mm, largest distance between tabs"
+source = "house rule: tabs at most 250 apart; Kepser: 'three tabs per metre for large or less stiff products'"
+verified = false
+
+[tip_chamfer]
+value = 1.0
+unit = "mm, 45° chamfer legs on the tab tip corners (lead-in), at most 0.1 x tab width"
+source = "house rule; SendCutSend (2023-01-16) allows chamfered or radiused tab tips. No sourced size."
+verified = false
+
+[edge_dam]
+value = 1.0
+unit = "x slot plate thickness: a dam to the plate edge thinner than this WARNs; thinner than the profile's min_dam, the slot becomes an open notch"
+source = "house rule"
+verified = false
+
+[weld_gap]
+# ISO 5817:2023 table 1 no. 3.2 (617) incorrect root gap for fillet welds, t > 3 mm (the check skips thinner):
+# h <= k x a + b, but at most cap (a = throat thickness). Larger gaps "may, in certain cases, be compensated for by
+# a corresponding increase in the throat thickness".
+B = {k = 0.1, b = 0.5, cap = 2.0}
+C = {k = 0.2, b = 0.5, cap = 3.0}
+D = {k = 0.3, b = 1.0, cap = 4.0}
+source = "ISO 5817:2023 text (hosted at weldcalc.ssab.com/sisStandards/ISO 5817_Ed_4_2023.pdf), table 1 no. 3.2, read 2026-11-29"
+verified = true
+
+[perpendicularity]
+# ISO 9013 perpendicularity tolerance u by range (a = cut thickness). Kept for reference: no check uses it yet,
+# because no shop states which range it cuts to (a tapered cut edge is not in the fit).
+range2 = {k = 0.007, b = 0.15}
+range3 = {k = 0.01, b = 0.4}
+source = "ISO 9013 range formulas as quoted by metronq.com (2026-11-23), matching de.wikipedia 'Autogenes Brennschneiden'; secondary sources"
+verified = false

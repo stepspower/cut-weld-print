@@ -1,0 +1,37 @@
+{
+  "name": "cut-weld-print",
+  "displayName": "Cut, Weld, Print",
+  "version": "0.2.4",
+  "description": "CAD for laser cutting, welding and 3D printing. Turns a brief into production files: laser-cut DXF for sheet metal, checked against 247TailorSteel's guidelines or your own shop's rules; tab-and-slot weldments that fit worst case; STL and 3MF for 3D printing; a STEP model; and a dimensioned engineering drawing (PDF). Metric, ISO, first-angle: built for European fabrication.",
+  "author": {
+    "name": "stepspower"
+  },
+  "homepage": "https://github.com/stepspower/cut-weld-print",
+  "repository": "https://github.com/stepspower/cut-weld-print",
+  "license": "Apache-2.0",
+  "keywords": [
+    "cad",
+    "laser-cutting",
+    "sheet-metal",
+    "dxf",
+    "welding",
+    "weldment",
+    "tab-and-slot",
+    "3d-printing",
+    "stl",
+    "3mf",
+    "step",
+    "engineering-drawing",
+    "technical-drawing",
+    "fabrication",
+    "steel",
+    "247tailorsteel",
+    "europe",
+    "first-angle",
+    "build123d",
+    "manufacturing"
+  ],
+  "icon": "./examples/icon.png",
+  "documentationUrl": "https://github.com/stepspower/cut-weld-print#readme",
+  "supportUrl": "https://github.com/stepspower/cut-weld-print/issues"
+}

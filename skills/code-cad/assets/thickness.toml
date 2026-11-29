@@ -1,0 +1,51 @@
+# Plate and sheet thickness tolerances, used by the tab-and-slot fit (a tab cut from the plate is as thick as the
+# plate really is). plus/minus in mm by nominal thickness (t_min < t <= t_max).
+# Which standard applies depends on how the fabricator's stock was made (coil -> EN 10051, quarto plate ->
+# EN 10029); materials.toml names one per material as an assumption (the fit WARNs and shows the EN 10029 slot),
+# and Plate(stock=...) sets it when the supplier has said which.
+
+["EN 10051 A"]
+title = "EN 10051:2010 hot-rolled strip/sheet from coil, category A (Re <= 300 MPa), width 1200-1500"
+source = "BSSA EN 10051 page; ArcelorMittal 'Tolerance & conversion tables'; read by a research agent 2026-11-29 (EN 10051:2024 values not checked)"
+verified = true
+note = "Rows below 3 mm were not read."
+rows = [
+  {t_min = 2.99, t_max = 3,  plus = 0.22, minus = 0.22},
+  {t_min = 3,  t_max = 4,  plus = 0.24, minus = 0.24},
+  {t_min = 4,  t_max = 5,  plus = 0.26, minus = 0.26},
+  {t_min = 5,  t_max = 6,  plus = 0.28, minus = 0.28},
+  {t_min = 6,  t_max = 8,  plus = 0.30, minus = 0.30},
+  {t_min = 8,  t_max = 10, plus = 0.33, minus = 0.33},
+  {t_min = 10, t_max = 12.5, plus = 0.36, minus = 0.36},
+  {t_min = 12.5, t_max = 15, plus = 0.38, minus = 0.38},
+  {t_min = 15, t_max = 25, plus = 0.42, minus = 0.42},
+]
+
+["EN 10051 B"]
+title = "EN 10051:2010 hot-rolled strip/sheet from coil, category B (300 < Re <= 360 MPa), width 1200-1500"
+source = "Tata Steel NL ship-plate page (states EN 10051:2010); category from ArcelorMittal's yield bands (inference); read by a research agent 2026-11-29"
+verified = false
+rows = [
+  {t_min = 2.99, t_max = 3,  plus = 0.25, minus = 0.25},
+  {t_min = 3,  t_max = 4,  plus = 0.28, minus = 0.28},
+  {t_min = 4,  t_max = 5,  plus = 0.30, minus = 0.30},
+  {t_min = 5,  t_max = 6,  plus = 0.32, minus = 0.32},
+  {t_min = 6,  t_max = 8,  plus = 0.35, minus = 0.35},
+  {t_min = 8,  t_max = 10, plus = 0.38, minus = 0.38},
+  {t_min = 10, t_max = 12.5, plus = 0.41, minus = 0.41},
+  {t_min = 12.5, t_max = 15, plus = 0.44, minus = 0.44},
+  {t_min = 15, t_max = 25, plus = 0.48, minus = 0.48},
+]
+
+["EN 10029 A"]
+title = "EN 10029 hot-rolled plate >= 3 mm, class A, widths >= 600"
+source = "bssa.org.uk 'Tolerances to EN 10029 for hot rolled plate 3mm and above'; read by a research agent 2026-11-29"
+verified = true
+note = "Only the plus side was read (and -0.4 for 3-5 mm); the gap check reports the other minus values as unknown."
+rows = [
+  {t_min = 2.99, t_max = 5,  plus = 0.8, minus = 0.4},
+  {t_min = 5,  t_max = 8,  plus = 1.1},
+  {t_min = 8,  t_max = 15, plus = 1.2},
+  {t_min = 15, t_max = 25, plus = 1.3},
+  {t_min = 25, t_max = 40, plus = 1.4},
+]
