@@ -30,3 +30,10 @@ unit = "mm"
 source = "assumption: general tolerance stated on drawings of printed parts"
 date = "2026-11-29"
 verified = false
+
+[rules.insert_hole_offset]
+value = 0.2
+unit = "mm added to the insert maker's finished hole diameter in the model"
+source = "CNC Kitchen, 'Are our heat-set insert datasheets wrong?' (cnckitchen.com, 2026-03-28): printed holes came out about 0.25 under CAD (PLA, Prusa CORE One L); M3 best at 4.2 in CAD for the 4.0 datasheet hole; 'add 0.2 to 0.3 mm in CAD'. One printer: print the insert coupon (assets/templates/insert_coupon.py) and set your own"
+date = "2026-11-29"
+verified = false

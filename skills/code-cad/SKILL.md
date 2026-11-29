@@ -4,7 +4,7 @@ description: CAD for laser cutting, welding and 3D printing. Turns a brief (text
 license: Apache-2.0 (LICENSE.txt)
 compatibility: Needs Python 3.11+ with build123d 0.13 (OpenCASCADE) and the pinned packages in scripts/requirements.txt; installing them needs network access once. Not usable in a sandbox without package installs.
 metadata:
-  version: "0.2.4"
+  version: "0.3.0"
 ---
 
 # code-cad
@@ -16,7 +16,9 @@ That is what keeps the drawing and the part in agreement.
 
 It covers **printed parts** (FDM), **laser-cut plates** (DXF) and **weldments** of laser-cut plates joined by tabs
 and slots. For a laser part read [references/laser.md](references/laser.md) as well; for a weldment
-[references/weldment.md](references/weldment.md) (the script differs: `ASM` and plates instead of `PART`).
+[references/weldment.md](references/weldment.md) (the script differs: `ASM` and plates instead of `PART`). For a
+printed part with **heat-set threaded inserts** (or screws into plastic) read
+[references/printing.md](references/printing.md) first.
 
 ## Workflow
 
@@ -26,14 +28,15 @@ and slots. For a laser part read [references/laser.md](references/laser.md) as w
 2. **Read the brief.** Write down every number it gives, and every size it does *not* give that the part needs.
    Each missing size becomes an assumption in `Part.assumptions` (and is shown in the report). Ask the user only
    when an assumption would change what the part is for.
-3. **Start from the template.** Copy `assets/templates/part_printed.py` (printed), `part_laser.py` (laser) or
-   `weldment.py` (welded plates) to the work folder as `part.py`. It is a complete, passing example. Replace its
+3. **Start from the template.** Copy `assets/templates/part_printed.py` (printed), `part_inserts.py` (printed,
+   with heat-set inserts), `part_laser.py` (laser) or `weldment.py` (welded plates) to the work folder as `part.py`. It is a complete, passing example. Replace its
    contents and keep its structure:
    - `P = Params(...)`: **every** size, with a comment where it came from. Computed sizes with `P.derive(...)`.
    - `PART = Part(...)`: name, number, rev, qty, material (a key of `assets/materials.toml`), assumptions; for
      printing `print_down` and `print_why` (the face on the bed and why); for laser `process="laser"`,
      `thickness` and the fabricator `profile`.
-   - `build(p)`: build123d code returning one solid (printed) or one flat face in the XY plane (laser). Use only
+   - `build(p)`: build123d code returning one solid (printed; `(solid, [Insert, ...])` with inserts) or one flat
+     face in the XY plane (laser). Use only
      `p.<name>`; numbers other than 0, 1, 2, 0.5, 90, 180 and 360 fail the untracked-number check.
    - `drawing(d, p)`: views, dimensions, derived declarations and notes (see below and
      [references/api.md](references/api.md)).
@@ -124,6 +127,7 @@ reports a collision, move that dimension's side; do not shrink text.
 | 5 | sheet layout: fits, no text collisions, nothing off the frame |
 | 6 | laser DXF against the fabricator profile: units, entities, closed contours, min hole/slot/dam, part size, narrow strips, engraving, start points, file name, DXF = solid |
 | 7 | STL and 3MF: closed, volume and size match the solid; fits the bed; overhangs; min wall; orientation stated |
+| 8 | heat-set inserts: straight hole of the maker's size + print allowance, depth, wall around it, mating hole < pilot |
 | W, A | weldments: tab-and-slot fit, weld gap, corners, edges, interference, one way round, build order, marks; items, lift weight, bolts, clearances (weldment.md) |
 | B, R | bought-in records; comparison with the release of the same letter (release.md) |
 
@@ -140,3 +144,5 @@ work the same way.
 - [references/weldment.md](references/weldment.md): plates, plane(), joints, the tab-and-slot fit, bolts with
   sourced sizes, keep-out bodies, the multi-page drawing and the weldment checks.
 - [references/release.md](references/release.md): release, revisions, signature, bought-in records, frozen items.
+- [references/printing.md](references/printing.md): printed parts with heat-set threaded inserts: makers, hole
+  rules with sources, `Insert`, check 8, the print-allowance coupon, inserts from an unknown kit.

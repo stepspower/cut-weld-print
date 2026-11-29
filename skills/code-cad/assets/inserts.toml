@@ -1,0 +1,51 @@
+# Heat-set (thermal) threaded inserts for printed parts: the insert and the hole its maker asks for (mm).
+# hole = the maker's FINISHED hole diameter; Insert() adds the printer profile's insert_hole_offset in the model
+# (printed holes come out small). depth = minimum blind-hole depth (L + 1 for these makers); wall = minimum wall
+# thickness around the hole; pilot = the plain lead-in end (the clearance hole in a part screwed on must be smaller,
+# or the screw pulls the insert out: SPIROL design guide).
+# Keys: "M3" standard, "M3 short", "M3 voron" (M3 x OD5 x 4). Every row names its source; verified = read on the
+# maker's own page or drawing on that date. A house folder can add makers or rows (e.g. a measured kit) in its own
+# inserts.toml; those rows are merged over these.
+
+default_maker = "ruthex"
+
+[ruthex]
+maker = "ruthex GmbH, Oldenburg (DE)"
+cad = "https://www.ruthex.de/pages/cad-daten (STEP model of each insert)"
+rules = "maker's drawing: straight hole, blind or through; blind depth min L+1; wall min W"
+date = "2026-11-29"
+
+[ruthex.types]
+"M2" = { article = "RX-M2x4.0", od = 3.6, pilot = 3.1, length = 4.0, hole = 3.2, depth = 5.0, wall = 1.3, verified = true, source = "https://www.ruthex.de/cdn/shop/files/B088QJG676-Staffel_Lupe_1200x.jpg" }
+"M2.5" = { article = "RX-M2.5x5.7", od = 4.6, pilot = 3.9, length = 5.7, hole = 4.0, depth = 6.7, wall = 1.6, verified = true, source = "https://www.ruthex.de/cdn/shop/files/B088QJDPKK-Staffel_Lupe_1200x.jpg" }
+"M3" = { article = "RX-M3x5.7", od = 4.6, pilot = 3.91, length = 5.7, hole = 4.0, depth = 6.7, wall = 1.6, verified = true, source = "https://www.ruthex.de/cdn/shop/files/B08BCRZZS3-Staffel_Lupe_1200x.jpg" }
+"M3 short" = { article = "RX-M3Sx4.0", od = 4.6, pilot = 3.9, length = 4.0, hole = 4.0, depth = 5.0, wall = 1.6, verified = true, source = "https://www.ruthex.de/cdn/shop/files/B09ZHSGHXD-Staffel_Lupe_1200x.jpg" }
+"M3 voron" = { article = "RX-M3x5x4", od = 5.0, pilot = 4.25, length = 4.0, hole = 4.4, depth = 5.0, wall = 1.3, verified = true, source = "https://www.ruthex.de/cdn/shop/files/B0CDH36ZMX-Staffel_Lupe_1200x.jpg" }
+"M4" = { article = "RX-M4x8.1", od = 6.3, pilot = 5.5, length = 8.1, hole = 5.6, depth = 9.1, wall = 2.1, verified = true, source = "https://www.ruthex.de/cdn/shop/files/B07YSV66Y5-Staffel_Lupe_5e0d0c1d-0ae2-473b-b7f6-07652f86966c_1200x.jpg" }
+"M4 short" = { article = "RX-M4Sx4.0", od = 6.3, pilot = 5.5, length = 4.0, hole = 5.6, depth = 5.0, wall = 2.1, verified = true, source = "https://www.ruthex.de/cdn/shop/files/B09MTTC7S9-Staffel_Lupe_1200x.jpg" }
+"M5" = { article = "RX-M5x9.5", od = 7.1, pilot = 6.3, length = 9.5, hole = 6.4, depth = 10.5, wall = 2.6, verified = true, source = "https://www.ruthex.de/cdn/shop/files/B07YSVXWS8-Staffel_Lupe_1200x.jpg" }
+"M5 short" = { article = "RX-M5Sx5.8", od = 7.1, pilot = 6.3, length = 5.8, hole = 6.4, depth = 6.8, wall = 2.6, verified = false, source = "3DJake's copy of the ruthex table (https://www.3djake.com/ruthex/threaded-inserts-m5s-50-pieces); ruthex.de refused automated reads; depth not stated, L+1 by the series rule" }
+"M6" = { article = "RX-M6x12.7", od = 8.7, pilot = 7.9, length = 12.7, hole = 8.0, depth = 13.7, wall = 3.3, verified = true, source = "https://www.ruthex.de/cdn/shop/files/B09ZHBLGKM-Staffel_Lupe_1200x.jpg" }
+"M6 short" = { article = "RX-M6Sx6.8", od = 8.7, pilot = 7.9, length = 6.8, hole = 8.0, depth = 7.8, wall = 3.3, verified = true, source = "https://www.ruthex.de/cdn/shop/files/B0CR9ZTS8J.MAIN04_1200x.png" }
+"M8" = { article = "RX-M8x12.7", od = 10.1, pilot = 9.5, length = 12.7, hole = 9.6, depth = 13.7, wall = 4.5, verified = true, source = "https://www.ruthex.de/cdn/shop/files/B085X28168-Staffel_Lupe_1200x.jpg" }
+
+[cnckitchen]
+maker = "CNC Kitchen (TwoChefs GmbH, Immenstadt, DE); also sold by Prusa Research"
+cad = "https://www.cnckitchen.com/blog/tips-and-tricks-for-heat-set-inserts (design rules)"
+rules = "blind hole about 1 mm deeper than the insert; through holes need not be longer; straight, not tapered; normally no chamfer"
+date = "2026-11-29"
+# od, length, hole, wall from the current poster https://www.cnckitchen.com/s/CNCKitchen_Heat-Set-Insert-Dimensions-and-Design-Guidelines.pdf
+# (depth = its rule "min. L+1mm"). pilot from CNC Kitchen's older drawing on prusa3d.com/product/threaded-inserts
+# (no pilot on the poster; that drawing gives 0.1 smaller holes for M4-M6, superseded by the poster).
+[cnckitchen.types]
+"M2" = { article = "M2 x 3", od = 3.6, pilot = 3.1, length = 3.0, hole = 3.2, depth = 4.0, wall = 1.3, verified = true, source = "CNC Kitchen poster PDF (cnckitchen.com)" }
+"M2.5" = { article = "M2.5 x 4", od = 4.6, pilot = 3.9, length = 4.0, hole = 4.0, depth = 5.0, wall = 1.6, verified = true, source = "CNC Kitchen poster PDF (cnckitchen.com)" }
+"M3" = { article = "M3 x 5.7", od = 4.6, pilot = 3.9, length = 5.7, hole = 4.0, depth = 6.7, wall = 1.6, verified = true, source = "CNC Kitchen poster PDF (cnckitchen.com)" }
+"M3 short" = { article = "M3 x 3", od = 4.6, pilot = 3.9, length = 3.0, hole = 4.0, depth = 4.0, wall = 1.6, verified = true, source = "CNC Kitchen poster PDF (cnckitchen.com)" }
+"M3 voron" = { article = "M3 x 5 x 4 VORON", od = 5.0, length = 4.0, hole = 4.4, depth = 5.0, wall = 1.6, verified = true, source = "CNC Kitchen poster PDF (cnckitchen.com); pilot not published" }
+"M4" = { article = "M4 x 8.1", od = 6.3, pilot = 5.5, length = 8.1, hole = 5.7, depth = 9.1, wall = 2.1, verified = true, source = "CNC Kitchen poster PDF (cnckitchen.com)" }
+"M4 short" = { article = "M4 x 4", od = 6.3, pilot = 5.5, length = 4.0, hole = 5.7, depth = 5.0, wall = 2.1, verified = true, source = "CNC Kitchen poster PDF (cnckitchen.com)" }
+"M5" = { article = "M5 x 9.5", od = 7.1, pilot = 6.3, length = 9.5, hole = 6.5, depth = 10.5, wall = 2.6, verified = true, source = "CNC Kitchen poster PDF (cnckitchen.com)" }
+"M5 short" = { article = "M5 x 5.8", od = 7.1, pilot = 6.3, length = 5.8, hole = 6.5, depth = 6.8, wall = 2.6, verified = true, source = "CNC Kitchen poster PDF (cnckitchen.com)" }
+"M6" = { article = "M6 x 12.7", od = 8.7, pilot = 7.9, length = 12.7, hole = 8.1, depth = 13.7, wall = 3.3, verified = true, source = "CNC Kitchen poster PDF (cnckitchen.com)" }
+"M8" = { article = "M8 x 12.7", od = 10.2, length = 12.7, hole = 9.7, depth = 13.7, wall = 4.5, verified = true, source = "CNC Kitchen poster PDF (cnckitchen.com); pilot not published" }

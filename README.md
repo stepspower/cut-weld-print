@@ -16,7 +16,9 @@ your own shop's profile).
   points, checked against that shop's published cutting rules (minimum hole, slot and web, part size, narrow strips,
   engraving, stock thickness). The check also works on DXF files made in any other CAD.
 - **3D-printed parts:** STL and 3MF, checked for closed meshes, bed fit, overhangs, wall thickness and a stated
-  print orientation.
+  print orientation. Brass **heat-set threaded inserts** (ruthex, CNC Kitchen; M2-M8) get the maker's hole plus a
+  print allowance, and are checked for depth, wall around the insert and the mating screw hole; a test coupon sets
+  the allowance for your printer.
 - **Welded assemblies of laser-cut plates:** tab-and-slot joints sized to fit worst case (thickness tolerance, cut
   tolerance, position error), weld gaps, interference, one-move fit-up and build order, engraved item numbers, a
   parts list with lifting weight, and ISO bolts, nuts and washers with sourced sizes.
@@ -39,7 +41,8 @@ your own shop's profile).
   and an unverified rule can only warn. The bundled `247tailorsteel` profile (a European laser-cutting service)
   is a worked example; this project is not affiliated with 247TailorSteel. Copy it for your own shop or printer.
 - **Hardware data is sourced, not remembered.** Clearance holes (ISO 273), bolts, nuts and washers (ISO 4017, 4762,
-  4032, 7089) and bonded-anchor fixture holes (from the anchors' ETAs and EOTA TR 029) are tables with sources.
+  4032, 7089), bonded-anchor fixture holes (from the anchors' ETAs and EOTA TR 029) and heat-set insert holes (from
+  the insert makers' own drawings) are tables with sources.
 - **Release control.** A draft always writes every output, with failed checks in red on the drawing. A release
   refuses any failed check, unconfirmed bought-in parts, or changed geometry under an old revision letter; it keeps
   a geometry signature per revision and never reuses a revision letter or a retired item number.

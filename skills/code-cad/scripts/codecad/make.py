@@ -59,6 +59,8 @@ def make(part_path, out_dir=None, house_dir=None, png=True, quiet=False, status=
         style.update(getattr(hmod, "STYLE", {}))
     sheet.setup_fonts(style)
 
+    from . import inserts as ins_mod
+    ins_mod.use(None, house)
     mod = load_module(part_path, "codecad_part")
     if hasattr(mod, "ASM"):
         from .make_asm import make_assembly
@@ -78,7 +80,24 @@ def make(part_path, out_dir=None, house_dir=None, png=True, quiet=False, status=
     if part.profile is None:
         part.profile = {"fdm": "fdm-generic", "laser": "laser-generic"}.get(part.process, "fdm-generic")
     profile, _ppath = load_profile(part.profile, house)
+    if ins_mod._CTX["used"]:                       # insert holes sized at import with the generic allowance
+        before = ins_mod._CTX["offset"]
+        ins_mod.use(profile, house)
+        if ins_mod._CTX["offset"] != before:      # this part's printer profile differs: size them again
+            name = part.profile
+            mod = load_module(part_path, "codecad_part")
+            part, P = mod.PART, mod.P
+            part.profile = name
+    ins_mod.use(profile, house)
     built = mod.build(P)
+    inserts = []
+    if part.process == "fdm" and isinstance(built, tuple):
+        built, hw = built[0], list(built[1]) if len(built) > 1 else []
+        bad = [type(x).__name__ for x in hw if not isinstance(x, ins_mod.Insert)]
+        if bad:
+            raise SystemExit(f"build() returned {', '.join(bad)} next to the solid: a printed part returns (solid, "
+                             "[Insert, ...])")
+        inserts = hw
     flat = None
     if part.process == "laser":
         if not part.thickness:
@@ -174,7 +193,18 @@ def make(part_path, out_dir=None, house_dir=None, png=True, quiet=False, status=
                       + (f" ({tn})." if tn else ".")]
         if mat:
             base_notes.append(f"Mass = {V / 1000:.2f} cm³ x {mat['density']} g/cm³ ({part.material}).")
+    if inserts:
+        ins_notes, ins_bought = ins_mod.notes_and_bought(inserts)
+        base_notes += ins_notes
+        part.bought = list(part.bought) + ins_bought
     notes = base_notes + notes
+
+    # ---- check 8: heat-set inserts
+    for i in inserts:
+        for res, name, txt in i.check(solid):
+            checks.append(("8", name, res, txt))
+    if inserts:
+        checks += [("8", n, r, t) for r, n, t in ins_mod.allowance_check()]
 
     # ---- house rules
     if hmod and hasattr(hmod, "NUMBER"):

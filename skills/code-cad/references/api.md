@@ -7,6 +7,7 @@
 - Part
 - Selectors (F)
 - Drawing spec (d)
+- Heat-set inserts (printed parts)
 - Command line
 - Messages and fixes
 
@@ -64,6 +65,12 @@ different features are reported as "several matches".
 
 `prefix=` / `suffix=` on `hdim`/`vdim` add text around the measured value (e.g. `suffix=" (2x)"`).
 Measured values print with up to two decimals, trailing zeros dropped.
+
+## Heat-set inserts (printed parts)
+| call | does |
+|---|---|
+| `insert_hole(size="M3", maker=None)` | the maker's numbers for one insert (`assets/inserts.toml`, ruthex by default; "cnckitchen" or a house maker): `od`, `pilot`, `length`, `hole` (maker's finished Ø), `d` (hole + the profile's `insert_hole_offset`: model and dimension this), `depth`, `wall`, `article`, `source`, `verified` |
+| `Insert(size, at, axis=(0, 0, -1), maker=None, depth=None, through=False, mate_hole=None)` | one insert: `.hole` is the solid to subtract; `at` = centre of the hole's mouth, `axis` into the material; build() returns `(solid, [Insert, ...])` and make runs check 8 on each; see printing.md |
 
 ## Command line
 ```
