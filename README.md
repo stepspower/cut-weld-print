@@ -83,7 +83,7 @@ and report. The skill's `assets/templates/` hold one passing example per part ty
 <details><summary>Example part script (laser plate with engraved ticks)</summary>
 
 ```python
-"""Example: wall plate for a welded-on beam, with engraved positioning ticks ."""
+"""Example: wall plate for a welded-on beam, with engraved positioning ticks."""
 from build123d import Circle, Edge, GridLocations, Rectangle, fillet
 
 from codecad import F, Params, Part
